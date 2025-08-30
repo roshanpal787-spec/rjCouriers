@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RJCouriers - Sidebar Design</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f9; display: flex; }
+    header { background: #0073e6; color: white; padding: 20px; text-align: center; }
+    aside { width: 220px; background: #2c3e50; color: white; min-height: 100vh; }
+    aside h2 { text-align: center; padding: 15px 0; margin: 0; background: #1a252f; }
+    aside a {
+      display: block; padding: 15px 20px; color: white; text-decoration: none;
+      border-bottom: 1px solid #1a252f;
+    }
+    aside a:hover { background: #0073e6; }
+    main { flex: 1; padding: 30px; }
+    section { display: none; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    section.active { display: block; }
+    input, button { padding: 10px; margin: 8px 0; width: 100%; border-radius: 5px; border: 1px solid #ccc; }
+    button { background: #0073e6; color: white; font-weight: bold; border: none; cursor: pointer; }
+    button:hover { background: #005bb5; }
+    footer { text-align: center; padding: 15px; margin-top: 20px; background: #0073e6; color: white; border-radius: 8px; }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside>
+    <h2>RJCouriers</h2>
+    <a href="#" onclick="showSection('home')">🏠 Home</a>
+    <a href="#" onclick="showSection('book')">📦 Book Courier</a>
+    <a href="#" onclick="showSection('track')">🔎 Track Package</a>
+    <a href="#" onclick="showSection('payment')">💳 Payment</a>
+    <a href="#" onclick="showSection('support')">📞 Support</a>
+  </aside>
+
+  <!-- Main Content -->
+  <main>
+    <section id="home" class="active">
+      <h2>Welcome to RJCouriers</h2>
+      <p>We deliver your packages safely and quickly across India and abroad. From booking to tracking to payment, everything is available in one place.</p>
+    </section>
+
+    <section id="book">
+      <h2>Book a Courier</h2>
+      <form>
+        <input type="text" placeholder="Sender Name" required>
+        <input type="text" placeholder="Receiver Name" required>
+        <input type="text" placeholder="Pickup Address" required>
+        <input type="text" placeholder="Delivery Address" required>
+        <button type="button" onclick="alert('Courier Booked!')">Book Now</button>
+      </form>
+    </section>
+
+    <section id="track">
+      <h2>Track Package</h2>
+      <input type="text" placeholder="Enter Tracking ID">
+      <button type="button" onclick="alert('Tracking info: Your package is on the way!')">Track</button>
+    </section>
+
+    <section id="payment">
+      <h2>Payment</h2>
+      <input type="text" placeholder="Card Number">
+      <input type="text" placeholder="Expiry Date">
+      <input type="text" placeholder="CVV">
+      <button type="button" onclick="alert('Payment Successful!')">Pay</button>
+    </section>
+
+    <section id="support">
+      <h2>Support</h2>
+      <p>Email: <b>support@rjcouriers.com</b></p>
+      <p>Phone: <b>+91 12345 09876</b></p>
+    </section>
+
+    <footer>
+      <p>© 2025 RJCouriers. All Rights Reserved.</p>
+    </footer>
+  </main>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
